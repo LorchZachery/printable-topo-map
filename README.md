@@ -1,6 +1,8 @@
-# Printable Topo Map
+# Printable Topo Map Maker: Free Printable Topo Maps from a GPX, KML or GeoJSON File (PDF)
 
 **Make printable topo maps from a GPX, KML or GeoJSON file.** An agent skill (Claude Code, Claude.ai, ChatGPT, Codex and other Agent Skills clients) that turns your route, or a center point and size, into a print-ready PDF topographic map: contour lines and shaded relief computed from elevation data, your track with mile or kilometer markers, OpenStreetMap trails, roads, water and peak names, a UTM grid for land navigation, scale bars and a north arrow, on Letter or A4 at 1:24,000, 1:25,000, 1:50,000, 1:62,500 or 1:100,000.
+
+**[Printable topo map guide and FAQ on lorchlabs.com](https://lorchlabs.com/skills/printable-topo-map)**
 
 A chatbot can describe a map. It cannot draw one. This skill ships a standard-library Python script that does.
 
