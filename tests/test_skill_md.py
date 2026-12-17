@@ -34,7 +34,7 @@ class Package(unittest.TestCase):
         front = text.split("---")[1]
         self.assertRegex(front, r"(?m)^license: MIT$")
         self.assertRegex(front, r"(?m)^  author: Lorch Labs LLC$")
-        self.assertRegex(front, r'(?m)^  version: "1.0.0"$')
+        self.assertRegex(front, r'(?m)^  version: "1.0.1"$')
         for ref in re.findall(r"`((?:references|scripts)/[\w.-]+)`", text):
             self.assertTrue(os.path.isfile(os.path.join(SKILL_DIR, ref)), ref)
 
@@ -64,7 +64,7 @@ class Package(unittest.TestCase):
         with open(os.path.join(ROOT, ".claude-plugin", "marketplace.json"), encoding="utf-8") as f:
             market = json.load(f)
         self.assertEqual(plugin["name"], "printable-topo-map")
-        self.assertEqual(plugin["version"], "1.0.0")
+        self.assertEqual(plugin["version"], "1.0.1")
         self.assertEqual(plugin["repository"], "https://github.com/LorchZachery/printable-topo-map")
         self.assertEqual(market["plugins"][0]["name"], "printable-topo-map")
 
