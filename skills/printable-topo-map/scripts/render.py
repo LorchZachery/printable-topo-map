@@ -451,8 +451,9 @@ class TopoMap:
             self.interval, self.index_every = o.interval, (4 if o.interval in (25, 250) else 5)
         else:
             self.interval, self.index_every = ct.choose_interval(L.scale, o.units, hi - lo, p95)
-        self.log("Relief %s\u2013%s m (land%s), steep slope (95th pct) %.2f, contour interval %s %s"
-                 % (fmt_int(lo), fmt_int(hi),
+        f = 3.28084 if o.units == "ft" else 1.0
+        self.log("Relief %s\u2013%s %s (land%s), steep slope (95th pct) %.2f, contour interval %s %s"
+                 % (fmt_int(lo * f), fmt_int(hi * f), o.units,
                     "; sea floor masked" if masked["sea"] else "", p95, self.interval, o.units))
 
     FLAT_WATER = ("ocean", "lake", "pond", "dock")
@@ -1716,6 +1717,9 @@ class TopoMap:
                ).format(L.scale) % (len(L.sheets), L.paper.upper() if L.paper == "a4" else "Letter",
                                     L.orientation, round(self.o.overlap_mm), self.zone,
                                     "S" if self.south else "N", fmt_int(sp))
+        if self.feats is not None and any(cls in osm_major() for cls, _, _, _ in self.feats.roads):
+            txt += (" Grey lines: major roads. Roads \xa9 OpenStreetMap contributors (ODbL), vector tiles by "
+                    "OpenFreeMap (OpenMapTiles schema).")
         for ln in wrap(txt, 7, REGULAR, fw):
             c.text(fx, y, ln, 7, REGULAR)
             y -= 9

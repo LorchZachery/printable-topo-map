@@ -263,16 +263,23 @@ def load_route(path):
 FILE_EXT = re.compile(r"\.(gpx|kml|kmz|geojson|json|fit|tcx)$", re.I)
 
 
+SHOUTED_WORDS = {"ROUTE", "TRACK", "TRAIL", "LOOP", "HIKE", "WALK", "RIDE", "PATH", "STAGE", "PART",
+                 "FINAL", "NORTH", "SOUTH", "EAST", "WEST", "SUMMIT", "PEAK", "LAKE", "MOUNT",
+                 "MOUNTAIN", "RIDGE", "PASS", "CREEK", "RIVER", "TOUR", "DAYS", "TRAVERSE", "CIRCUIT"}
+
+
 def pretty_name(name):
     """Readable title from a name that may be a file name: 'Mont_Buet_ROUTE' -> 'Mont Buet Route',
-    'Hudson Highlands 2013-10-13.kml' -> 'Hudson Highlands 2013-10-13'. Short all-caps words and
-    words with digits (TMB, GR20) are kept as they are."""
+    'Hudson Highlands 2013-10-13.kml' -> 'Hudson Highlands 2013-10-13'. Acronyms and
+    words with digits (TMB, RMNP, GR20) are kept as they are."""
     name = FILE_EXT.sub("", (name or "").strip())
     if "_" in name and " " not in name.strip("_"):
         name = name.replace("_", " ")
     name = re.sub(r"\s+", " ", name).strip()
     if any(ch.islower() for ch in name):
-        name = " ".join(w.capitalize() if len(w) > 3 and w.isalpha() and w.isupper() else w
+        # Only generic words that apps shout in file names ('ROUTE', 'TRACK'); acronyms such as
+        # RMNP or USGS stay as written.
+        name = " ".join(w.capitalize() if w.upper() in SHOUTED_WORDS and w.isupper() else w
                         for w in name.split(" "))
     return name
 

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library only. Needs network access to elevation-tiles-prod.s3.amazonaws.com (elevation) and optionally tiles.openfreemap.org (OpenStreetMap features); without it the script exits with code 2 and says so.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Printable Topo Map
@@ -50,7 +50,7 @@ Exit codes: **0** map written; **1** bad input or options, or a job too big (mes
 - **A file**: GPX, KML or GeoJSON. KMZ is a zip: unzip it and pass the `doc.kml` inside. If the user only has a trail name, find a GPX from the land agency or a trail site they trust, or use `--center` with the trailhead or summit coordinates you looked up (cite where they came from).
 - **A point**: `--center LAT,LON --size-km 5` (or `6x4` for width x height). Use this for "a topo map of the area around X".
 
-Ask only for what matters and is missing: paper size if they are outside the US or US and want A4 (defaults: Letter and feet in the US, A4 and meters elsewhere), and a scale if they have a preference. Otherwise use the defaults and say which you used.
+Ask only for what matters and is missing: paper size when it is unclear whether they want Letter or A4 (defaults: Letter and feet in the US, A4 and meters elsewhere), and a scale if they have a preference. Otherwise use the defaults and say which you used.
 
 ### 2. Check the layout first (optional but quick)
 
