@@ -16,6 +16,7 @@ Exit codes: 0 map written; 1 bad input or options; 2 elevation data could not be
 downloaded (offline, blocked or server error).
 """
 import argparse
+import datetime
 import json
 import os
 import re
@@ -215,6 +216,15 @@ def main(argv=None, getter=None):
         scale = None if a.scale == "auto" else lay.parse_scale(a.scale)
         if a.interval is not None and a.interval <= 0:
             raise ValueError("--interval must be positive")
+        if a.tick_every is not None and a.tick_every < 0:
+            raise ValueError("--tick-every must be positive (or 0 for automatic)")
+        if a.overlap_mm is not None and not 0 <= a.overlap_mm <= 60:
+            raise ValueError("--overlap-mm must be between 0 and 60")
+        if a.date is not None:
+            try:
+                datetime.date.fromisoformat(a.date)
+            except ValueError:
+                raise ValueError("--date must be YYYY-MM-DD, got %r" % a.date)
         if not 1 <= a.max_pages <= lay.HARD_MAX_SHEETS:
             raise ValueError("--max-pages must be between 1 and %d" % lay.HARD_MAX_SHEETS)
     except (routes.RouteError, ValueError) as e:
@@ -282,6 +292,10 @@ def main(argv=None, getter=None):
         return fail("corrupt data: %s\nThe file was deleted from the cache and downloaded again, and the new copy "
                     "is also unreadable. Try again later; if it persists, run with --clear-cache." % e, 2)
     except net.NetworkError as e:
+        if a.offline:
+            return fail("elevation tiles for this area are not in the cache (%s): %s\n"
+                        "Run once without --offline to download them, or add --no-elevation."
+                        % (fetcher.cache_dir, e), 2)
         return fail("could not download elevation tiles: %s\n"
                     "The map needs elevation data from elevation-tiles-prod.s3.amazonaws.com for contours "
                     "and shaded relief. Check the internet connection (or allow that host), then run again; "
