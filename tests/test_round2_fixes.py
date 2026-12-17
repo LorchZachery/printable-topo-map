@@ -28,6 +28,26 @@ class OptionChecks(unittest.TestCase):
         self.check(["--date", "hello"], "--date must be YYYY-MM-DD")
 
 
+class IndexPageCredit(unittest.TestCase):
+    def test_index_page_credits_openstreetmap_roads(self):
+        import json
+        import tempfile
+        import test_cli
+        with tempfile.TemporaryDirectory() as tmp:
+            route = os.path.join(tmp, "long.gpx")
+            pts = "".join('<trkpt lat="%.5f" lon="-105.7"/>' % (39.5 + i * 0.002) for i in range(80))
+            with open(route, "w") as f:
+                f.write('<gpx version="1.1" xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Long</name>'
+                        '<trkseg>%s</trkseg></trk></gpx>' % pts)
+            pdf = os.path.join(tmp, "long.pdf")
+            code, out, err = run([route, "--scale", "1:24000", "--no-elevation", "-o", pdf, "--json", "-q"],
+                                 test_cli.helpers.fake_getter(mvt_bytes=test_cli.osm_tile()))
+            self.assertEqual(code, 0, err)
+            self.assertGreater(json.loads(out)["sheets"], 1)
+            with open(pdf, "rb") as f:
+                self.assertIn("Grey lines: major roads", test_cli.text_of(f.read()))
+
+
 class Titles(unittest.TestCase):
     def test_acronyms_are_kept(self):
         self.assertEqual(routes.pretty_name("RMNP traverse"), "RMNP traverse")

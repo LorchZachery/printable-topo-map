@@ -1717,6 +1717,9 @@ class TopoMap:
                ).format(L.scale) % (len(L.sheets), L.paper.upper() if L.paper == "a4" else "Letter",
                                     L.orientation, round(self.o.overlap_mm), self.zone,
                                     "S" if self.south else "N", fmt_int(sp))
+        if self.feats is not None and any(cls in osm_major() for cls, _, _, _ in self.feats.roads):
+            txt += (" Grey lines: major roads. Roads \xa9 OpenStreetMap contributors (ODbL), vector tiles by "
+                    "OpenFreeMap (OpenMapTiles schema).")
         for ln in wrap(txt, 7, REGULAR, fw):
             c.text(fx, y, ln, 7, REGULAR)
             y -= 9
