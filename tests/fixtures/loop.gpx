@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="test" xmlns="http://www.topografix.com/GPX/1/1">
+  <metadata><name>Test Loop</name></metadata>
+  <wpt lat="46.8500" lon="-121.7600"><name>Trailhead</name></wpt>
+  <wpt lat="46.8600" lon="-121.7450"><name>Lake &amp; Camp</name></wpt>
+  <trk><name>Loop Track</name>
+    <trkseg>
+      <trkpt lat="46.8500" lon="-121.7600"><ele>1500</ele></trkpt>
+      <trkpt lat="46.8550" lon="-121.7550"><ele>1600</ele></trkpt>
+      <trkpt lat="46.8600" lon="-121.7450"><ele>1700</ele></trkpt>
+    </trkseg>
+    <trkseg>
+      <trkpt lat="46.8600" lon="-121.7450"/>
+      <trkpt lat="46.8520" lon="-121.7520"/>
+      <trkpt lat="46.8501" lon="-121.7601"/>
+    </trkseg>
+  </trk>
+  <rte><name>Planned</name>
+    <rtept lat="46.8500" lon="-121.7600"/><rtept lat="46.8450" lon="-121.7500"/>
+  </rte>
+</gpx>

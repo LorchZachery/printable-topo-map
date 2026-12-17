@@ -1,0 +1,17 @@
+{
+  "name": "printable-topo-map",
+  "owner": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "metadata": {
+    "description": "Printable topo map skill: turn a GPX, KML or GeoJSON route into a print-ready PDF topographic map with contours, shaded relief, your track, a UTM grid and scale bars."
+  },
+  "plugins": [
+    {
+      "name": "printable-topo-map",
+      "source": "./",
+      "description": "Make printable topo maps from GPX, KML or GeoJSON: contours, hillshade, OpenStreetMap trails, your route with distance markers, UTM grid, Letter or A4 at standard scales, multi-page for long routes."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2">
+<Document><name>KML Test</name>
+  <Placemark><name>Ridge line</name>
+    <LineString><coordinates>
+      -105.70,39.59,3500 -105.69,39.585,3700
+      -105.68,39.583,4000
+    </coordinates></LineString>
+  </Placemark>
+  <Placemark><name>Recorded</name>
+    <gx:Track><when>2026-07-01T10:00:00Z</when><gx:coord>-105.68 39.583 4000</gx:coord>
+      <when>2026-07-01T10:05:00Z</when><gx:coord>-105.67 39.582 4200</gx:coord></gx:Track>
+  </Placemark>
+  <Placemark><name>Summit</name><Point><coordinates>-105.669,39.5825,4287</coordinates></Point></Placemark>
+</Document></kml>

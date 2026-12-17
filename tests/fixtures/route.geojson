@@ -1,0 +1,8 @@
+{"type": "FeatureCollection", "features": [
+  {"type": "Feature", "properties": {"name": "Day 1"},
+   "geometry": {"type": "LineString", "coordinates": [[7.65, 45.97, 2000], [7.66, 45.975], [7.67, 45.98]]}},
+  {"type": "Feature", "properties": {"title": "Day 2"},
+   "geometry": {"type": "MultiLineString", "coordinates": [[[7.67, 45.98], [7.68, 45.985]], [[7.68, 45.985], [7.69, 45.99]]]}},
+  {"type": "Feature", "properties": {"name": "Hut"}, "geometry": {"type": "Point", "coordinates": [7.67, 45.98]}},
+  {"type": "Feature", "properties": {}, "geometry": {"type": "Point", "coordinates": [999, 45]}}
+]}

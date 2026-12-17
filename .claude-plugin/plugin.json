@@ -1,0 +1,29 @@
+{
+  "name": "printable-topo-map",
+  "version": "1.0.0",
+  "description": "Make a printable topo map (PDF) from a GPX, KML or GeoJSON route or a center point: contour lines and shaded relief from elevation data, your track with mile or km markers, OpenStreetMap trails, roads and water, a UTM grid, scale bars and north arrow on Letter or A4 at 1:24,000, 1:25,000, 1:50,000, 1:62,500 or 1:100,000, with multi-page tiling for long routes.",
+  "author": {
+    "name": "Lorch Labs LLC",
+    "url": "https://lorchlabs.com"
+  },
+  "homepage": "https://github.com/LorchZachery/printable-topo-map",
+  "repository": "https://github.com/LorchZachery/printable-topo-map",
+  "license": "MIT",
+  "keywords": [
+    "printable topo maps",
+    "printable topo maps free",
+    "print topographic maps",
+    "how to print a gpx file",
+    "print map from gpx",
+    "printable hiking maps",
+    "free printable usgs topo maps",
+    "topo map maker",
+    "gpx to pdf",
+    "kml to pdf map",
+    "topographic map with utm grid",
+    "contour map from gpx",
+    "1:24000 topo map",
+    "hiking map pdf",
+    "land navigation map"
+  ]
+}
