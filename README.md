@@ -12,20 +12,20 @@ A chatbot can describe a map. It cannot draw one. This skill ships a standard-li
 
 ## Install
 
-### Claude Code
-
-```text
-/plugin marketplace add LorchZachery/printable-topo-map
-/plugin install printable-topo-map@printable-topo-map
-```
-
-### Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
+### Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and other agents
 
 ```bash
 npx skills add LorchZachery/printable-topo-map
 ```
 
 This uses the open-source [`skills`](https://github.com/vercel-labs/skills) installer (needs Node.js) and asks which agents to install for.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add LorchZachery/printable-topo-map
+/plugin install printable-topo-map@printable-topo-map
+```
 
 ### Claude.ai and the Claude desktop app
 
