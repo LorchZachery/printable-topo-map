@@ -5,7 +5,7 @@ license: MIT
 compatibility: Python 3.9+ standard library only. Needs network access to elevation-tiles-prod.s3.amazonaws.com (elevation) and optionally tiles.openfreemap.org (OpenStreetMap features); without it the script exits with code 2 and says so.
 metadata:
   author: Lorch Labs LLC
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Printable Topo Map
@@ -30,7 +30,7 @@ A chat answer cannot draw a map. This skill runs a script that does, and the PDF
 
 ## Running the script
 
-Scripts live in `scripts/` next to this file. Paths here are relative to this skill's folder: run from there or use the full path. Only Python 3.9+ is needed (standard library). Every script has `--help`.
+Scripts live in `scripts/` next to this file. Paths here are relative to this skill's folder: run from there or use the full path. Only Python 3.9+ is needed (standard library). Every script has `--help`. On Windows, use `py` (or `python`) if `python3` isn't found.
 
 ```bash
 python3 scripts/topo_map.py route.gpx                          # auto scale, paper and orientation
