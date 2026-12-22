@@ -1,6 +1,6 @@
 {
   "name": "printable-topo-map",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Make a printable topo map (PDF) from a GPX, KML or GeoJSON route or a center point: contour lines and shaded relief from elevation data, your track with mile or km markers, OpenStreetMap trails, roads and water, a UTM grid, scale bars and north arrow on Letter or A4 at 1:24,000, 1:25,000, 1:50,000, 1:62,500 or 1:100,000, with multi-page tiling for long routes.",
   "author": {
     "name": "Lorch Labs LLC",
